@@ -87,10 +87,56 @@ The service is deployed using:
 - Service Account
 - PM2 process management
 
-## Build and Test
+## Setup / Getting Started
+
+### Prerequisites
+
+- Java 25
+- PostgreSQL
+- Maven Wrapper included with the project
+- Config Server
+- Eureka Server
+- Procurement Service and Supplier Service for complete service-to-service functionality
+
+### Build and Test
 
 Windows:
 
 ```powershell
 .\mvnw.cmd clean test
 .\mvnw.cmd clean package
+```
+
+Linux/macOS:
+
+```bash
+./mvnw clean test
+./mvnw clean package
+```
+
+### Run Locally
+
+Windows PowerShell:
+
+```powershell
+$env:SPRING_PROFILES_ACTIVE="local"
+$env:DB_USERNAME="<LOCAL_ORDER_USER>"
+$env:DB_PASSWORD="<LOCAL_ORDER_PASSWORD>"
+$env:CONFIG_SERVER_URL="http://localhost:8888"
+
+.\mvnw.cmd spring-boot:run
+```
+
+Default port:
+
+```text
+8083
+```
+
+Health endpoint:
+
+```text
+http://localhost:8083/actuator/health
+```
+
+Production credentials and deployment configuration are supplied externally and are not stored in Git.
